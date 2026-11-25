@@ -1,0 +1,14 @@
+{
+  // Manual mappings. These always win over automatic matching. Changes are picked up on the next build.
+  //
+  // "Channels": key -> target. The key is the "key" column in channels.txt / unmatched.csv (e.g. "nl|ziggosport4").
+  // "Streams":  provider stream_id -> target (applies to the whole channel that stream belongs to).
+  //
+  // Target: "source:channelId" (e.g. "epgshare01:Ziggo.Sport.4.nl"), just "channelId" (searched in all sources),
+  //         or "none" to give the channel no EPG at all (e.g. a wrong automatic match).
+  "Channels": {
+    "_example": "epgshare01:Ziggo.Sport.4.nl"
+  },
+  "Streams": {
+  }
+}

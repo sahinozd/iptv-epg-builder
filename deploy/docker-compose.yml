@@ -1,0 +1,26 @@
+# Compose file for the mini PC: uses the pre-built image from epg-builder.tar (no source code needed).
+# First time / after an update:  docker load -i epg-builder.tar  &&  docker compose up -d
+services:
+  epg-builder:
+    image: epg-builder:latest
+    container_name: epg-builder
+    restart: unless-stopped
+    ports:
+      - "${EPG_PORT:-8095}:8080"
+    environment:
+      Epg__Xtream__BaseUrl: ${XTREAM_URL}
+      Epg__Xtream__Username: ${XTREAM_USERNAME}
+      Epg__Xtream__Password: ${XTREAM_PASSWORD}
+      Epg__RefreshHours: ${REFRESH_HOURS:-12}
+      Epg__PastDays: ${PAST_DAYS:-7}
+      Epg__PastDaysWithoutCatchup: ${PAST_DAYS_WITHOUT_CATCHUP:-7}
+      Epg__FutureDays: ${FUTURE_DAYS:-7}
+      Epg__Output__IncludeCountries: ${INCLUDE_COUNTRIES:-}
+      Epg__Output__ProgrammeIcons: ${PROGRAMME_ICONS:-true}
+      TZ: ${TZ:-Europe/Amsterdam}
+    volumes:
+      - epg-data:/data
+      - ./config:/config:ro
+
+volumes:
+  epg-data:

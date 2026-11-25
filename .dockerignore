@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+data/
+tests/
+.env
+.git/
+.vs/
+.vscode/
+dist/
+deploy/
+pack.ps1
