@@ -50,7 +50,7 @@ countries and in several quality variants each (HD, FHD, 4K, RAW…). The guide 
 - there is **no history**, so catch-up channels show nothing to play back.
 
 Free EPG sources (epgshare01, epg.pw) do have good guide data for thousands of these channels, but under
-different names and ids (`NL: ZIGGO SPORT 4 ᵁᴸᵀᴿᴬ ᴿᴬᵂ` at the provider is `Ziggo.Sport.4.nl` at epgshare01). Linking
+different names and ids (`UK: SKY SPORTS ACTION ᵁᴸᵀᴿᴬ ᴿᴬᵂ` at the provider is `Sky.Sports.Action.HD.uk` at epgshare01). Linking
 them by hand is impossible at this scale. This service does that linking automatically, combines the sources,
 builds up history, and gives TiviMate one guide that works for as many channels as possible.
 
@@ -312,14 +312,14 @@ The patterns are in `appsettings.json` under `Epg:Filter`.
 ### 2. Group into channels
 
 Stream names are normalized: country prefix, quality tags and Unicode decorations are removed
-(`NL: ZIGGO SPORT 4 ᵁᴸᵀᴿᴬ ᴿᴬᵂ` → `ziggo sport 4`), and `&`, `+` and number words are unified.
+(`UK: SKY SPORTS ACTION ᵁᴸᵀᴿᴬ ᴿᴬᵂ` → `sky sports action`), and `&`, `+` and number words are unified.
 
 The **country** comes from the category: `NL|` → nl, `AR| SAUDI` → Saudi Arabia, `MA| MALTA` → Malta,
 `LA| COLOMBIA` → Colombia… For categories without a country (4K, 8K, mixed), the country suffix of the provider's
 EPG id is used when there is one.
 
-Streams with the same normalized name and country are one **logical channel**: `NL: ZIGGO SPORT 4 HD`,
-`NL: ZIGGO SPORT 4 ᴿᴬᵂ` and `NL: ZIGGO SPORT 4 4K` all become `nl|ziggosport4`. That's the **key** you see in the
+Streams with the same normalized name and country are one **logical channel**: `UK: SKY SPORTS ACTION HD`,
+`UK: SKY SPORTS ACTION ᴿᴬᵂ` and `UK: SKY SPORTS ACTION 4K` all become `uk|skysportsaction`. That's the **key** you see in the
 reports and use in overrides. 37,000 streams become about 26,000 channels.
 
 ### 3. Download the sources
@@ -393,7 +393,7 @@ Programmes go into a SQLite database (`/data/epg.db` in the volume), per channel
 programmes:
 
 - **Channel ids:** a stream that has an EPG id from the provider keeps that id, so the Xtream login in TiviMate
-  links it. Other channels get a readable id like `ZiggoSport4.nl`.
+  links it. Other channels get a readable id like `SkySportsAction.uk`.
 - **History:** channels with catch-up get `PAST_DAYS` of history, others `PAST_DAYS_WITHOUT_CATCHUP`.
 - **Times:** written in UTC; TiviMate converts to your time zone.
 - **Contents:** details TiviMate doesn't show are left out (see [Size](#size-of-epgxmlgz)).
@@ -417,7 +417,7 @@ Then `playlist.m3u`, the reports and the data for the guide page are written.
     "uk|crimeinvestigation": "none"            // wrong match: no guide for this channel
   },
   "Streams": {
-    "123456": "Ziggo.Sport.4.nl"               // by provider stream_id (applies to its whole channel)
+    "123456": "Sky.Sports.Action.HD.uk"        // by provider stream_id (applies to its whole channel)
   }
 }
 ```

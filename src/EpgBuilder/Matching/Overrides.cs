@@ -4,7 +4,7 @@ namespace EpgBuilder.Matching;
 
 /// <summary>
 /// Manual mappings from /config/overrides.json. They always win over automatic matching.
-/// Target format: "source:channelId" (e.g. "epgshare01:Ziggo.Sport.4.nl"), "channelId" (any source),
+/// Target format: "source:channelId" (e.g. "epgshare01:Sky.Sports.Action.HD.uk"), "channelId" (any source),
 /// or "none" to force a channel to have no EPG.
 /// </summary>
 public sealed class Overrides

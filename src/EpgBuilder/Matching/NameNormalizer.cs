@@ -5,8 +5,8 @@ using System.Text.RegularExpressions;
 namespace EpgBuilder.Matching;
 
 /// <summary>A channel name reduced to comparable keys.</summary>
-/// <param name="Tokens">Clean lowercase words, e.g. ["ziggo","sport","4"].</param>
-/// <param name="Compact">Tokens concatenated: "ziggosport4". Used for exact matching.</param>
+/// <param name="Tokens">Clean lowercase words, e.g. ["sky","sports","action"].</param>
+/// <param name="Compact">Tokens concatenated: "skysportsaction". Used for exact matching.</param>
 /// <param name="AltCompact">Compact without filler words (tv, channel, …): "rtl4" for "RTL 4 TV".</param>
 /// <param name="Digits">All digit runs, e.g. "4". Two names only match when these are equal (Sky Sports 1 ≠ 2, +1 ≠ live).</param>
 public sealed record NameKey(string[] Tokens, string Compact, string AltCompact, string Digits)
@@ -62,7 +62,7 @@ public static partial class NameNormalizer
     [GeneratedRegex(@"\d+")]
     private static partial Regex DigitsRegex();
 
-    // camelCase boundaries in ids: "ZiggoSport4" -> "Ziggo Sport4"
+    // camelCase boundaries in ids: "SkySportsAction" -> "Sky Sports Action"
     [GeneratedRegex(@"(?<=\p{Ll})(?=\p{Lu})")]
     private static partial Regex CamelRegex();
 
@@ -87,7 +87,7 @@ public static partial class NameNormalizer
         return key;
     }
 
-    /// <summary>Turn an XMLTV channel id like "BBC.One.HD.uk" or "ZiggoSport4.nl" into a name key.</summary>
+    /// <summary>Turn an XMLTV channel id like "BBC.One.HD.uk" or "SkySportsAction.uk" into a name key.</summary>
     public static NameKey FromChannelId(string id)
     {
         var s = id;

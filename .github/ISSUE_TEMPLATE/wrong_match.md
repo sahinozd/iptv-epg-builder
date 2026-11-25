@@ -26,7 +26,7 @@ From the `/guide` page (channel details) or `channels.txt`: method, score, sourc
 
 ## Should Be
 
-The right source and channel id, if you know it (for example `epgshare01:Ziggo.Sport.4.nl`).
+The right source and channel id, if you know it (for example `epgshare01:Sky.Sports.Action.HD.uk`).
 Does an override in `config/overrides.json` fix it?
 
 ## Additional Context

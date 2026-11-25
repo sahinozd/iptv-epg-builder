@@ -5,11 +5,11 @@ namespace EpgBuilder.Matching;
 
 /// <summary>
 /// One real-world channel as seen in the provider list: all quality variants
-/// ("NL: ZIGGO SPORT 4 ᴴᴰ", "NL: ZIGGO SPORT 4 ᵁᴸᵀᴿᴬ ᴿᴬᵂ", …) of the same name within the same country group.
+/// ("UK: SKY SPORTS ACTION ᴴᴰ", "UK: SKY SPORTS ACTION ᵁᴸᵀᴿᴬ ᴿᴬᵂ", …) of the same name within the same country group.
 /// </summary>
 public sealed class LogicalChannel
 {
-    /// <summary>Stable key, e.g. "nl|ziggosport4". Used in overrides.json, reports and the history database.</summary>
+    /// <summary>Stable key, e.g. "uk|skysportsaction". Used in overrides.json, reports and the history database.</summary>
     public required string Key { get; init; }
     public required string Label { get; init; }
     public required NameKey Name { get; init; }

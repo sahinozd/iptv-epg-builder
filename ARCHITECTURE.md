@@ -25,9 +25,9 @@ The web server runs all the time and serves the files from the last finished bui
 
 | Term | Meaning |
 |---|---|
-| **Stream** | One entry in the provider's channel list, e.g. `NL: ZIGGO SPORT 4 ᴿᴬᵂ` |
-| **Logical channel** | All quality variants of one channel together (HD, 4K, RAW…), with a key like `nl\|ziggosport4` |
-| **Source channel** | A channel in a free EPG source, e.g. `Ziggo.Sport.4.nl` in epgshare01 |
+| **Stream** | One entry in the provider's channel list, e.g. `UK: SKY SPORTS ACTION ᴿᴬᵂ` |
+| **Logical channel** | All quality variants of one channel together (HD, 4K, RAW…), with a key like `uk\|skysportsaction` |
+| **Source channel** | A channel in a free EPG source, e.g. `Sky.Sports.Action.HD.uk` in epgshare01 |
 | **Matching** | Linking a logical channel to the source channel that has its guide |
 | **Fuzzy matching** | Matching names that are almost the same (`DISCOVERY CHANEL` ↔ `Discovery Channel`). A similarity score from 0 to 100 counts how many letters differ; 90 or more is accepted. Numbers must be equal, so Sky Sports 1 never matches Sky Sports 2. |
 | **Override** | A manual link in `config/overrides.json` that beats automatic matching |
@@ -96,7 +96,7 @@ The web server runs all the time and serves the files from the last finished bui
 | File | What it does |
 |---|---|
 | `ChannelFilter.cs` | Decides which streams are left out (radio, PPV, events, separators) |
-| `NameNormalizer.cs` | Turns names and ids into comparable keys (`NL: ZIGGO SPORT 4 ᴿᴬᵂ` → `ziggosport4`) |
+| `NameNormalizer.cs` | Turns names and ids into comparable keys (`UK: SKY SPORTS ACTION ᴿᴬᵂ` → `skysportsaction`) |
 | `CountryResolver.cs` | Derives the country from a category name (`AR| SAUDI` → sa) |
 | `LogicalChannel.cs` | One channel with all its quality variants, and its match result |
 | `AliasDatabase.cs` | Alternative and former channel names from iptv-org |

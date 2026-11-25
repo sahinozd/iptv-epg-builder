@@ -8,6 +8,7 @@ public class NormalizerTests
     [Theory]
     [InlineData("NL: ZIGGO SPORT 4 ᵁᴸᵀᴿᴬ ᴿᴬᵂ", "ziggosport4")]
     [InlineData("NL: ZIGGO SPORT 4 HD", "ziggosport4")]
+    [InlineData("UK: SKY SPORTS ACTION ᵁᴸᵀᴿᴬ ᴿᴬᵂ", "skysportsaction")]
     [InlineData("T2: RTV RIJNSTREEK ᴿᴬᵂ", "rtvrijnstreek")]
     [InlineData("PLAY+: ESPN 4 ᴴᴰ", "espn4")]
     [InlineData("UK: BBC ONE ᴴᴰ/ᴿᴬᵂ", "bbc1")]
@@ -22,6 +23,8 @@ public class NormalizerTests
     [Theory]
     [InlineData("BBC.One.HD.uk", "bbc1")]
     [InlineData("ZiggoSport4.nl", "ziggosport4")]
+    [InlineData("Sky.Sports.Action.HD.uk", "skysportsaction")]
+    [InlineData("SkySportsAction.uk", "skysportsaction")]
     [InlineData("bbc1.uk", "bbc1")]
     [InlineData("100%.NL.TV.nl", "100nltv")]
     public void Normalizes_channel_ids(string id, string expected) =>
