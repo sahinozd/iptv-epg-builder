@@ -27,6 +27,31 @@ public sealed class XtreamClient(IHttpClientFactory httpFactory, IOptions<EpgOpt
     public string StreamUrl(long streamId) =>
         $"{Base}/live/{Uri.EscapeDataString(X.Username)}/{Uri.EscapeDataString(X.Password)}/{streamId}.{X.StreamExtension}";
 
+    /// <summary>Live stream as HLS (.m3u8): what browsers can play. Used by the player on the /guide page.</summary>
+    public string LiveHlsUrl(long streamId) =>
+        $"{Base}/live/{Uri.EscapeDataString(X.Username)}/{Uri.EscapeDataString(X.Password)}/{streamId}.m3u8";
+
+    /// <summary>Catch-up (timeshift) as HLS. The start time is in the provider's server time zone.</summary>
+    public string TimeshiftHlsUrl(long streamId, DateTimeOffset start, int minutes, TimeZoneInfo serverZone) =>
+        $"{Base}/timeshift/{Uri.EscapeDataString(X.Username)}/{Uri.EscapeDataString(X.Password)}/{minutes}/" +
+        $"{TimeZoneInfo.ConvertTime(start, serverZone):yyyy-MM-dd:HH-mm}/{streamId}.m3u8";
+
+    private TimeZoneInfo? _serverZone;
+
+    /// <summary>The provider's time zone (server_info.timezone), needed for catch-up URLs. Falls back to the local zone (TZ).</summary>
+    public async Task<TimeZoneInfo> GetServerTimeZoneAsync(CancellationToken ct)
+    {
+        if (_serverZone is not null) return _serverZone;
+        try
+        {
+            using var doc = await GetJsonAsync(null, ct);
+            var name = doc.RootElement.TryGetProperty("server_info", out var si) ? Str(si, "timezone") : null;
+            if (name is not null && TimeZoneInfo.TryFindSystemTimeZoneById(name, out var zone)) return _serverZone = zone;
+        }
+        catch (Exception) when (!ct.IsCancellationRequested) { }
+        return TimeZoneInfo.Local; // not cached: try the provider again next time
+    }
+
     public void EnsureConfigured()
     {
         if (string.IsNullOrWhiteSpace(X.BaseUrl) || string.IsNullOrWhiteSpace(X.Username) || string.IsNullOrWhiteSpace(X.Password))
@@ -70,10 +95,11 @@ public sealed class XtreamClient(IHttpClientFactory httpFactory, IOptions<EpgOpt
         return list;
     }
 
-    private async Task<JsonDocument> GetJsonAsync(string action, CancellationToken ct)
+    private async Task<JsonDocument> GetJsonAsync(string? action, CancellationToken ct)
     {
         var http = httpFactory.CreateClient("epg");
-        using var resp = await http.GetAsync($"{Base}/player_api.php?{Auth}&action={action}", HttpCompletionOption.ResponseHeadersRead, ct);
+        var url = $"{Base}/player_api.php?{Auth}" + (action is null ? "" : $"&action={action}");
+        using var resp = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct);
         resp.EnsureSuccessStatusCode();
         await using var s = await resp.Content.ReadAsStreamAsync(ct);
         return await JsonDocument.ParseAsync(s, cancellationToken: ct);

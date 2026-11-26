@@ -91,6 +91,17 @@ app.MapGet("/api/guide/programmes", ([FromQuery] string[] keys, long from, long 
     return Results.Json(GuideIndex.ReadProgrammes(opts.DatabasePath, keys, from, to));
 });
 
+// Player on the /guide page: redirects to the provider's HLS stream, live or catch-up (?start=unix&minutes=n).
+// The provider URL contains your credentials, like the playlist: LAN only.
+app.MapGet("/play/{id:long}.m3u8", async (long id, long? start, int? minutes, XtreamClient x, CancellationToken ct) =>
+{
+    if (start is null) return Results.Redirect(x.LiveHlsUrl(id));
+    if (minutes is null or < 1 or > 24 * 60 || start > DateTimeOffset.UtcNow.ToUnixTimeSeconds())
+        return Results.BadRequest("Catch-up needs a start in the past and 1-1440 minutes.");
+    var zone = await x.GetServerTimeZoneAsync(ct);
+    return Results.Redirect(x.TimeshiftHlsUrl(id, DateTimeOffset.FromUnixTimeSeconds(start.Value), minutes.Value, zone));
+});
+
 app.MapGet("/", (HttpRequest req, BuildPipeline p) => Results.Content(StatusPage.Render(p.Status, BaseUrl(req), p.IsRunning), "text/html; charset=utf-8"));
 
 app.Run();

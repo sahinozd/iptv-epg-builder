@@ -227,6 +227,7 @@ support it. The playlist contains your provider login in the stream URLs: see [N
 | `/review.csv` | Less certain matches, worth checking |
 | `/excluded.txt` | Everything that was left out, with the reason |
 | `/status.json` | Result of the last build, machine readable |
+| `/play/<stream id>.m3u8` | Used by the player on the guide page: redirects to the provider's stream (contains your login) |
 | `POST /rebuild` | Start a build now (the *Rebuild now* button) |
 
 ### Status page (`/`)
@@ -254,16 +255,49 @@ A TV-guide grid of everything in `epg.xml.gz`, like the guide in TiviMate:
 - **One row per channel** with logo, name, country and source; **programmes on a timeline**, 30-minute scale.
 - **Day buttons** from the oldest history to the last day ahead; *Now* jumps to the current time.
 - A **red line** marks the current time, programmes on air now are highlighted, past ones are dimmed.
+- A **↺ icon** before the title marks programmes you can play from the start (catch-up): on now or already aired,
+  within the channel's catch-up days.
 - **Search** by channel name, **filter** by country or by source, and **catch-up only**.
 - **Click a programme** for its details: title, episode title, time and duration, categories, description,
   season/episode, programme image and which source it came from.
 - **Click a channel** for how it was matched: XMLTV id, key (for `overrides.json`), match method and score, source
   channel, gap-filling sources, catch-up, history start, and all stream names that use it.
 - The header shows the **size of `epg.xml.gz`**, the number of programmes and when it was built.
+- **Watch** right in the browser, see below.
 
 The file itself (~650 MB unpacked) is far too big for a browser. The page loads only the visible channels for the
 selected day, from the same database the file is written from. It's fast with 10,000+ channels and works on a
 phone.
+
+#### Watching from the guide
+
+Click a programme, then the play button on its image or one of the buttons under the title:
+
+| Programme | Buttons |
+|---|---|
+| On now | **Watch live**, and **Play from the start** on channels with catch-up. When *from the start* reaches the current time, it switches to live by itself. |
+| Already aired | **Play**, on channels with catch-up, within the provider's catch-up days |
+| Still to come | **Watch channel live** |
+
+Clicking a channel also gives **Watch live**. The video opens in a window on top of the guide, with full screen,
+a *Go live* / *From the start* switch, and a list of the channel's streams (HD, 4K, RAW…) when there is more than
+one. The stream you pick is remembered per channel. *Esc* or ✕ closes the player.
+
+How it works: the browser plays the provider's HLS stream (`.m3u8`) directly, with
+[hls.js](https://github.com/video-dev/hls.js) (loaded from the jsDelivr CDN); Safari and iOS play HLS natively.
+Nothing is converted on the server. Things to know:
+
+- **Connections.** Watching uses one of your subscription's connections. With a 1-connection plan, TiviMate stops
+  while the browser plays, and the other way round. Closing the player frees the connection.
+- **Your login.** `/play/…` redirects to the provider's stream URL, which contains your username and password, like
+  the playlist. LAN only (see [Network and security](#network-and-security)).
+- **Offline streams.** Some streams are offline at the provider (it sends a black placeholder video). The player
+  detects that, and streams that don't play, and moves to the channel's next stream by itself.
+- **Formats.** Most streams are H.264 video with AAC or MP2 sound, which every browser plays. H.265 (HEVC) video
+  plays in Edge and Safari, and in Chrome only with a suitable graphics card; those streams are put last in the
+  stream list. AC3 / E-AC3 sound plays in Edge and Safari, not in Chrome or Firefox. A few old streams use MPEG-2
+  video, which no browser shows: the player then tries another stream, or plays the sound only.
+- **Catch-up times** are sent in the provider's time zone (read from the provider's API).
 
 ### Reports
 
@@ -542,7 +576,8 @@ because it reads from the database, not from the file.
 ## Network and security
 
 The service is meant for your **home network only**. It has no login: anyone who can reach the port can open
-every page, and `/playlist.m3u` contains your provider username and password in the stream URLs.
+every page, `/playlist.m3u` contains your provider username and password in the stream URLs, and the guide's
+player can watch your channels.
 
 Keep it internal:
 

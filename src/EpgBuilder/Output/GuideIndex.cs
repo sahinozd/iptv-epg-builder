@@ -8,7 +8,11 @@ namespace EpgBuilder.Output;
 /// <summary>Channel list for the /guide viewer, written next to epg.xml.gz on every build.</summary>
 public sealed record GuideChannel(
     string Id, string Name, string[] Names, string? Icon, string Country, string Key,
-    string Source, string SourceChannel, string[] Fills, string Method, double Score, bool Catchup, long From, int Streams);
+    string Source, string SourceChannel, string[] Fills, string Method, double Score, bool Catchup, long From, int Streams,
+    GuideStream[] Play);
+
+/// <summary>A playable provider stream of a channel. ArchiveDays &gt; 0 means catch-up is available.</summary>
+public sealed record GuideStream(long Id, string Name, int ArchiveDays);
 
 public sealed record GuideIndexFile(DateTimeOffset Generated, long From, long To, long EpgBytes, long Programmes, List<GuideChannel> Channels);
 
@@ -31,10 +35,18 @@ public static class GuideIndex
             return new GuideChannel(
                 c.Id, c.DisplayNames.FirstOrDefault() ?? c.Id, c.DisplayNames.ToArray(), c.Icon, c.Logical.Label, c.Logical.Key,
                 m.Primary.Source, m.Primary.Id, m.Fills.Select(f => $"{f.Source}:{f.Id}").ToArray(), m.Method,
-                Math.Round(m.Score, 1), catchup, catchup ? from : fromWithoutCatchup, c.Logical.Streams.Count);
+                Math.Round(m.Score, 1), catchup, catchup ? from : fromWithoutCatchup, c.Logical.Streams.Count,
+                c.Logical.Streams
+                    .OrderBy(s => IsHevc(s.Name)) // most browsers can't play H.265: offer those last
+                    .Select(s => new GuideStream(s.StreamId, s.Name, s.TvArchive ? Math.Max(1, s.TvArchiveDuration) : 0))
+                    .ToArray());
         }).ToList();
         OutputWriter.WriteText(path, JsonSerializer.Serialize(new GuideIndexFile(DateTimeOffset.UtcNow, from, to, epgBytes, programmes, list), Json));
     }
+
+    internal static bool IsHevc(string name) =>
+        name.Contains("HEVC", StringComparison.OrdinalIgnoreCase) || name.Contains("H265", StringComparison.OrdinalIgnoreCase)
+        || name.Contains("H.265", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>Reads programmes of the given channel keys from the history database (read-only, safe during a build).</summary>
     public static Dictionary<string, List<GuideProgramme>> ReadProgrammes(string dbPath, IEnumerable<string> keys, long from, long to)

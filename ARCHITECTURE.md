@@ -69,19 +69,19 @@ The web server runs all the time and serves the files from the last finished bui
 
 | File | What it does |
 |---|---|
-| `Program.cs` | Starts the web server, registers services, defines all URLs (`/`, `/guide`, `/epg.xml.gz`, …), `--once` mode |
+| `Program.cs` | Starts the web server, registers services, defines all URLs (`/`, `/guide`, `/epg.xml.gz`, `/play/…`), `--once` mode |
 | `Worker.cs` | Background timer: runs a build on start-up and every `RefreshHours`, or when *Rebuild now* is pressed |
 | `BuildPipeline.cs` | The build itself, step 1 to 7, and the build status shown on the status page |
 | `Options.cs` | All settings as classes (section `Epg`) |
 | `appsettings.json` | Default settings: filters, matching thresholds, sources, output |
 | `StatusPage.cs` | HTML of the status page (`/`) |
-| `GuidePage.cs` | HTML and JavaScript of the visual guide (`/guide`) |
+| `GuidePage.cs` | HTML and JavaScript of the visual guide (`/guide`), including the video player (hls.js) |
 
 **`Xtream/`**
 
 | File | What it does |
 |---|---|
-| `XtreamClient.cs` | Calls the provider's API: live categories, live streams, guide URL, stream URLs |
+| `XtreamClient.cs` | Calls the provider's API: live categories, live streams, server time zone; builds guide, stream, HLS and catch-up URLs |
 
 **`Sources/`**
 
@@ -115,7 +115,7 @@ The web server runs all the time and serves the files from the last finished bui
 |---|---|
 | `OutputWriter.cs` | Writes `epg.xml.gz`, `playlist.m3u`, `channels.txt`, `unmatched.csv`, `review.csv`, `excluded.txt` |
 | `OutputChannel.cs` | One `<channel>` in the guide: id, names, logo |
-| `GuideIndex.cs` | Data for the guide page: channel list file and programme lookups from the database |
+| `GuideIndex.cs` | Data for the guide page: channel list file (with each channel's playable streams) and programme lookups from the database |
 
 **`Xmltv/`**
 
