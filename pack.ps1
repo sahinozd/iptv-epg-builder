@@ -8,8 +8,11 @@ Set-Location $PSScriptRoot
 $platform = if ($Arm64) { 'linux/arm64' } else { 'linux/amd64' }
 $out = Join-Path $PSScriptRoot 'dist\epg-builder'
 
-Write-Host "Building epg-builder:latest for $platform ..."
-docker build --platform $platform -t epg-builder:latest .
+$version = ([xml](Get-Content src\EpgBuilder\EpgBuilder.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+$sha = git rev-parse --short HEAD
+if (git status --porcelain --untracked-files=no) { $sha = "$sha-dirty" }  # built with uncommitted changes
+Write-Host "Building epg-builder:$version ($sha) for $platform ..."
+docker build --platform $platform --build-arg GIT_SHA=$sha -t epg-builder:latest -t epg-builder:$version .
 if ($LASTEXITCODE -ne 0) { throw 'docker build failed' }
 
 New-Item -ItemType Directory -Force (Join-Path $out 'config') | Out-Null

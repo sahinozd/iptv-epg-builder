@@ -4,7 +4,9 @@ WORKDIR /src
 COPY src/EpgBuilder/EpgBuilder.csproj src/EpgBuilder/
 RUN dotnet restore src/EpgBuilder/EpgBuilder.csproj
 COPY src/ src/
-RUN dotnet publish src/EpgBuilder/EpgBuilder.csproj -c Release -o /app --no-restore /p:UseAppHost=false
+# Git commit shown next to the version on the status page (pack.ps1 passes it; empty = version only)
+ARG GIT_SHA=
+RUN dotnet publish src/EpgBuilder/EpgBuilder.csproj -c Release -o /app --no-restore /p:UseAppHost=false /p:SourceRevisionId=$GIT_SHA
 
 # ---- runtime ----
 FROM mcr.microsoft.com/dotnet/aspnet:10.0

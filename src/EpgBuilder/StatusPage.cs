@@ -27,9 +27,10 @@ public static class StatusPage
             table{border-collapse:collapse;width:100%} td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
             a{color:var(--accent)} button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
             ul{margin:4px 0;padding-left:20px}
+            .ver{font-size:13px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
             </style></head><body><main>
             """);
-        sb.Append("<h1>EPG Builder</h1>");
+        sb.Append($"<h1>EPG Builder <span class=ver>{E(AppVersion.Display)}</span></h1>");
         var state = running ? "<span class=muted>building…</span>"
             : s.FinishedUtc is null ? "<span class=muted>no build yet</span>"
             : s.Success ? "<span class=ok>last build OK</span>" : "<span class=bad>last build failed</span>";

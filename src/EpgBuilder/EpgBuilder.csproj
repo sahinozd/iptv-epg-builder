@@ -5,6 +5,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>EpgBuilder</RootNamespace>
+    <!-- Shown on the status page. Raise it for every release. -->
+    <Version>1.1.0</Version>
     <!-- Keep memory low on a small box: workstation GC, concurrent off. -->
     <ServerGarbageCollection>false</ServerGarbageCollection>
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>

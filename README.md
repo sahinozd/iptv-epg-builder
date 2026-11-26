@@ -186,6 +186,10 @@ docker compose up -d
 The history database lives in the Docker volume `epg-data`, not in the folder, so it survives updates, restarts
 and moving the folder.
 
+The status page shows the version next to the title, e.g. `v1.1.0 · 9d1a86a` (the `<Version>` in
+`src/EpgBuilder/EpgBuilder.csproj` and the git commit it was built from; `(modified)` means built with
+uncommitted changes). Raise `<Version>` for a release; `pack.ps1` also tags the image as `epg-builder:<version>`.
+
 ### Build on the server instead
 
 Copy the whole project folder (without `bin`, `obj`, `data` and `dist`) to the server, create `.env` there and
