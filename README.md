@@ -1,6 +1,6 @@
 # EPG Builder
 
-[![Ko-fi](https://img.shields.io/badge/Support%20me%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/sahinozd)
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/sahinozd)
 
 A self-hosted Docker service that builds a complete TV guide (EPG) for the live TV channels of an IPTV
 subscription, from free public EPG sources, and serves it to TiviMate over your home network.
